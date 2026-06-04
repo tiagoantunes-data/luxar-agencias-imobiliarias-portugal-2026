@@ -72,8 +72,8 @@ def grafico_ranking():
             transform=ax.transAxes, fontsize=9, color="#777")
     ax.grid(axis="x", color="#eee", linewidth=0.8)
     ax.set_axisbelow(True)
-    _fonte(fig, "Fontes: press releases das redes via Vida Imobiliária, Diário Imobiliário, "
-                "Construir, idealista (Jan–Mar 2026)")
+    _fonte(fig, "Fontes: press releases das redes via Construir, SAPO, Notícias ao Minuto, "
+                "idealista (Jan–Mar 2026). Só redes com volume confirmado por fonte.")
     _guardar(fig, "01_ranking_agencias.png")
 
 
@@ -81,9 +81,10 @@ def grafico_ranking():
 def grafico_mercado():
     d = pd.read_csv(cfg.P_MERCADO)
     total = d["valor_M_eur"].sum()
-    quota_redes = d.loc[d["categoria"] != "Resto do mercado", "valor_M_eur"].sum() / total * 100
+    eh_resto = d["categoria"].str.startswith("Outros")
+    quota_redes = d.loc[~eh_resto, "valor_M_eur"].sum() / total * 100
     # cores: redes em tons de azul, resto em cinza
-    redes_df = d[d["categoria"] != "Resto do mercado"]
+    redes_df = d[~eh_resto]
     tons = ["#1f5f8b", "#3d7ba5", "#6098bf", "#86b4d4"]
     cores = tons[:len(redes_df)] + [CINZA]
 
@@ -182,7 +183,7 @@ def grafico_comissoes_europa():
     ax.set_axisbelow(True)
     _fonte(fig, "Fontes (uma por país): HomeOwners Alliance (UK), krib.nl (NL), "
                 "RealAdvisor (IT), direitoespanha (ES), rosepartner (DE), Galian (FR), "
-                "idealista/Observador (PT), Bankrate (EUA). Detalhe em FONTES.md")
+                "idealista/Observador (PT). Detalhe em FONTES.md")
     _guardar(fig, "04_comissoes_europa.png")
 
 

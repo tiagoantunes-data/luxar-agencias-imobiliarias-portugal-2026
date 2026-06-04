@@ -44,7 +44,9 @@ def build_mercado() -> pd.DataFrame:
               for _, r in ag.sort_values("volume_negocios_M_eur", ascending=False).iterrows()]
     soma_redes = sum(l["valor_M_eur"] for l in linhas)
     resto = total_mercado - soma_redes
-    linhas.append({"categoria": "Resto do mercado", "valor_M_eur": resto})
+    # Não se inventa a repartição do restante (pequenas agências vs particulares):
+    # rotula-se honestamente como estimativa agregada.
+    linhas.append({"categoria": "Outros / sem agência (estimativa)", "valor_M_eur": resto})
 
     df = pd.DataFrame(linhas)
     df["quota_pct"] = df["valor_M_eur"] / total_mercado * 100

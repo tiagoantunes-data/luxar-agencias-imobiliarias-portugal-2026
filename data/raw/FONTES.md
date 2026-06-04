@@ -6,7 +6,8 @@
 ## 1. Ranking de redes imobiliárias (2025) — `agencias_redes_2025.csv`
 
 Resultados anuais de 2025 reportados pelas próprias redes (press releases) e compilados
-pela imprensa do setor:
+pela imprensa do setor (**Construir, SAPO, Notícias ao Minuto, idealista**, Jan–Mar 2026).
+Regra aplicada: **só redes com volume confirmado por fonte** entram no gráfico de volume.
 
 - **RE/MAX** — volume de negócios **8,67 mil M€** (+21,7%), **74 313 transações**
   (vendas+arrendamentos), 11 350 consultores.
@@ -32,14 +33,17 @@ Métrica em **valor (€)**, não em nº de transações — o número de transa
     https://dinheirovivo.dn.pt/economia/preos-das-casas-sobem-168-em-2025-para-2076-eurosm2
   - INE (portal): https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_tema&tema_cod=1610&xlang=pt
 
-> As 4 redes com volume divulgado somam **18,76 mil M€** → **~45,5% do valor** transacionado.
-> Ressalva: o volume das redes **pode incluir dupla contagem** (agência do comprador + do
-> vendedor) e arrendamentos, pelo que a quota real será algo inferior.
+> As 4 redes com volume divulgado somam **18,76 mil M€** → **~46% do valor** transacionado.
+> A fatia restante (**~54%**) é rotulada **"Outros / sem agência (estimativa)"** — não se
+> inventa a sua repartição entre pequenas agências e particulares (FSBO), por não existir
+> dado oficial. Ressalva adicional: o volume das redes **pode incluir dupla contagem**
+> (agência do comprador + do vendedor) e arrendamentos, pelo que a quota real será algo inferior.
 
 ## 3. Comissão de mediação por país — `comissoes_europa.csv`
 
-**Intervalos verificados, uma fonte por país** (não médias genéricas). Países sem fonte
-própria fiável foram **excluídos** (ex.: Finlândia, países nórdicos isolados).
+**Intervalos verificados, uma fonte por país** (não médias genéricas). **Apenas países
+europeus** com fonte própria fiável. Excluídos: EUA (fora do âmbito europeu), Finlândia e
+países nórdicos isolados (sem fonte própria por país).
 
 | País | Intervalo | Típico | Quem paga | Fonte |
 |------|-----------|--------|-----------|-------|
@@ -50,7 +54,6 @@ própria fiável foram **excluídos** (ex.: Finlândia, países nórdicos isolad
 | Alemanha | 3–7% | — | repartido (comprador+vendedor) | rosepartner / HomestagingKI |
 | França | 3–10% | 4,87% | vendedor | Galian / Nicolas-Benoit Immobilier |
 | Portugal | 3–6% | 5,0% | vendedor | idealista / Listoo / Observador |
-| EUA | 5–6% | 5,7% | vendedor | Bankrate |
 
 URLs:
 - Reino Unido: https://hoa.org.uk/advice/guides-for-homeowners/i-am-selling/how-much-should-i-pay-the-estate-agent/
@@ -60,7 +63,6 @@ URLs:
 - Alemanha: https://www.rosepartner.de/en/lawfirm-germany-lawyer-brokerage-law-commission.html · https://www.homestagingki.com/en/blog/maklerprovision-2025-who-pays-what-and-when-2
 - França: https://nicolas-benoit-immobilier.fr/actualite/combien-prend-une-agence-immobiliere-pour-vendre-un-bien-en-2025
 - Portugal: https://observador.pt/opiniao/comissoes-imobiliarias-o-motor-oculto-da-crise-da-habitacao-em-portugal/
-- EUA: https://www.bankrate.com/mortgages/agent-fees-commissions/
 
 > **Nota de comparabilidade:** na Alemanha e na Itália a comissão é **repartida/por parte**
 > (comprador e vendedor), ao contrário de Portugal, onde é paga pelo vendedor. Os intervalos
