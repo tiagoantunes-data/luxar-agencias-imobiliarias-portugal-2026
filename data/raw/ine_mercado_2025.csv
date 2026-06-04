@@ -1,0 +1,7 @@
+indicador,valor,unidade,fonte
+alojamentos_transacionados,169812,n,INE Estatisticas Precos Habitacao 2025
+valor_total_transacoes_M_eur,41200,M_eur,INE Estatisticas Precos Habitacao 2025
+valor_existentes_M_eur,30500,M_eur,INE Estatisticas Precos Habitacao 2025
+valor_novos_M_eur,10700,M_eur,INE Estatisticas Precos Habitacao 2025
+var_anual_valor,21.7,pct,INE Estatisticas Precos Habitacao 2025
+var_anual_alojamentos,8.6,pct,INE Estatisticas Precos Habitacao 2025

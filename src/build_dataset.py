@@ -28,32 +28,31 @@ def build_ranking() -> pd.DataFrame:
 
 
 def build_mercado() -> pd.DataFrame:
-    """Pergunta 2 — quanto do mercado passa por agência.
+    """Pergunta 2 — quanto do mercado (em VALOR) passa pelas grandes redes.
 
-    Honestidade: Portugal não publica quota FSBO oficial. Construímos uma
-    estimativa COM LIMITES a partir de dados verificados:
-      - vendas totais (INE): habitações existentes + novas;
-      - 'footprint' das 5 grandes redes: nº de transações reportadas — mas inclui
-        arrendamentos e dupla contagem, logo é um LIMITE SUPERIOR da sua quota de
-        vendas. Diferença = vendas fora das grandes redes (pequenas agências +
-        particulares/FSBO), não desagregável com dados públicos.
+    Métrica = volume de negócios em €, não nº de transações: o número de
+    transações sofre de dupla contagem impossível de resolver (agência do
+    comprador + do vendedor). O volume reportado por cada rede vs o valor total
+    do mercado (INE) dá uma quota legível — ainda assim com a ressalva de que o
+    volume das redes pode incluir dupla contagem.
     """
     ine = pd.read_csv(cfg.F_INE).set_index("indicador")["valor"]
-    vendas_totais = float(ine["habitacoes_existentes"] + ine["habitacoes_novas"])
+    total_mercado = float(ine["valor_total_transacoes_M_eur"])
 
-    ag = pd.read_csv(cfg.F_AGENCIAS)
-    grandes_redes_transacoes = float(ag["transacoes"].sum(skipna=True))  # inclui arrendamento
+    ag = pd.read_csv(cfg.F_AGENCIAS).dropna(subset=["volume_negocios_M_eur"])
+    linhas = [{"categoria": r["rede"], "valor_M_eur": float(r["volume_negocios_M_eur"])}
+              for _, r in ag.sort_values("volume_negocios_M_eur", ascending=False).iterrows()]
+    soma_redes = sum(l["valor_M_eur"] for l in linhas)
+    resto = total_mercado - soma_redes
+    linhas.append({"categoria": "Resto do mercado", "valor_M_eur": resto})
 
-    linhas = [
-        {"categoria": "Vendas totais (INE 2024)", "valor": vendas_totais,
-         "nota": "habitações existentes + novas"},
-        {"categoria": "Transações das 5 grandes redes",
-         "valor": grandes_redes_transacoes,
-         "nota": "LIMITE SUPERIOR: inclui arrendamentos e dupla contagem"},
-    ]
     df = pd.DataFrame(linhas)
+    df["quota_pct"] = df["valor_M_eur"] / total_mercado * 100
+    df.attrs["total_mercado"] = total_mercado
+    df.attrs["quota_redes"] = soma_redes / total_mercado * 100
     df.to_csv(cfg.P_MERCADO, index=False)
-    print(f"  gravado: data/processed/{cfg.P_MERCADO.name}")
+    print(f"  gravado: data/processed/{cfg.P_MERCADO.name} "
+          f"(4 redes = {soma_redes/total_mercado*100:.1f}% do mercado)")
     return df
 
 
@@ -83,9 +82,16 @@ def build_custo_beneficio() -> pd.DataFrame:
 
 
 def build_comissoes() -> pd.DataFrame:
-    c = pd.read_csv(cfg.F_COMISSOES).sort_values("comissao_pct")
+    """Pergunta 4 — comissão de mediação por país, como INTERVALO verificado.
+
+    Não inventa médias: ordena pelo valor 'típico' onde a fonte o dá, senão pelo
+    ponto médio do intervalo. Cada país tem a sua própria fonte (ver FONTES.md).
+    """
+    c = pd.read_csv(cfg.F_COMISSOES)
+    c["ordena_por"] = c["tipico"].fillna((c["comissao_min"] + c["comissao_max"]) / 2)
+    c = c.sort_values("ordena_por")
     c.to_csv(cfg.P_COMISSOES, index=False)
-    print(f"  gravado: data/processed/{cfg.P_COMISSOES.name}")
+    print(f"  gravado: data/processed/{cfg.P_COMISSOES.name} ({len(c)} países)")
     return c
 
 

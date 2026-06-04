@@ -64,50 +64,48 @@ def grafico_ranking():
         if not pd.isna(t):
             rotulo += f"  ·  {int(t):,} transações".replace(",", ".")
         ax.text(v / 1000 + 0.08, rede, rotulo, va="center", fontsize=9, color="#333")
-    ax.set_xlabel("Volume de negócios em 2024 (mil milhões de €)")
+    ax.set_xlabel("Volume de negócios em 2025 (mil milhões de €)")
     ax.set_xlim(0, d["volume_negocios_M_eur"].max() / 1000 * 1.28)
-    ax.set_title("Quem mais transaciona em Portugal — grandes redes (2024)",
+    ax.set_title("Quem mais transaciona em Portugal — grandes redes (2025)",
                  fontweight="bold", loc="left", pad=20)
-    ax.text(0.0, 1.015, "KW não divulga volume de negócios (faturação 72 M€) — omitida",
+    ax.text(0.0, 1.02, "KW não divulga volume de negócios — omitida",
             transform=ax.transAxes, fontsize=9, color="#777")
     ax.grid(axis="x", color="#eee", linewidth=0.8)
     ax.set_axisbelow(True)
-    _fonte(fig, "Fontes: press releases das redes via Jornal de Negócios, ECO, Construir, "
-                "Sol, Executive Digest (Jan–Fev 2025)")
+    _fonte(fig, "Fontes: press releases das redes via Vida Imobiliária, Diário Imobiliário, "
+                "Construir, idealista (Jan–Mar 2026)")
     _guardar(fig, "01_ranking_agencias.png")
 
 
-# --- 2) Mercado sem agência ---------------------------------------------
+# --- 2) Quota das grandes redes no mercado (em valor) -------------------
 def grafico_mercado():
     d = pd.read_csv(cfg.P_MERCADO)
-    vendas = d.loc[0, "valor"]
-    redes = d.loc[1, "valor"]
-    fig, ax = plt.subplots(figsize=(9.5, 5.6))
-    ax.bar(["Vendas totais\n(INE 2024)", "Transações das\n5 grandes redes"],
-           [vendas, redes], color=[AZUL, AZUL_CLARO], width=0.55)
-    for i, v in enumerate([vendas, redes]):
-        ax.text(i, v + 2500, f"{int(v):,}".replace(",", "."),
-                ha="center", fontsize=11, fontweight="bold", color="#333")
-    ax.yaxis.set_major_formatter(_milhar)
-    ax.set_ylabel("Nº de transações")
-    ax.set_ylim(0, vendas * 1.18)
-    ax.set_title("Quanto do mercado passa pelas grandes redes?",
-                 fontweight="bold", loc="left", pad=20)
-    ax.text(0.0, 1.02,
-            "Transações das redes incluem arrendamentos e dupla contagem → limite superior",
-            transform=ax.transAxes, fontsize=9, color="#777")
-    # caixa com a leitura honesta
-    ax.annotate(
-        "Portugal não publica quota oficial\nde venda por particular (FSBO).\n"
-        "Mesmo no limite superior, a maioria\ndas vendas NÃO passa pelas 5 redes.",
-        xy=(1, redes), xytext=(0.62, 0.55), textcoords="axes fraction",
-        fontsize=9.5, color="#444",
-        bbox=dict(boxstyle="round,pad=0.5", fc="#fbf3ee", ec=LARANJA, lw=1),
-        arrowprops=dict(arrowstyle="->", color=LARANJA, lw=1.2))
-    ax.grid(axis="y", color="#eee", linewidth=0.8)
-    ax.set_axisbelow(True)
-    _fonte(fig, "Fontes: INE — Estatísticas da Construção e Habitação 2024; "
-                "transações das redes via ECO/Jornal de Negócios. Ver FONTES.md (nota metodológica).")
+    total = d["valor_M_eur"].sum()
+    quota_redes = d.loc[d["categoria"] != "Resto do mercado", "valor_M_eur"].sum() / total * 100
+    # cores: redes em tons de azul, resto em cinza
+    redes_df = d[d["categoria"] != "Resto do mercado"]
+    tons = ["#1f5f8b", "#3d7ba5", "#6098bf", "#86b4d4"]
+    cores = tons[:len(redes_df)] + [CINZA]
+
+    fig, ax = plt.subplots(figsize=(9.5, 6.5))
+    wedges, _ = ax.pie(d["valor_M_eur"], colors=cores, startangle=90,
+                       counterclock=False, wedgeprops=dict(width=0.42, edgecolor="white"))
+    ax.set(aspect="equal")
+    # texto central
+    ax.text(0, 0.12, f"~{quota_redes:.0f}%", ha="center", va="center",
+            fontsize=30, fontweight="bold", color=AZUL)
+    ax.text(0, -0.16, "nas 4 maiores redes\n(2025)", ha="center", va="center",
+            fontsize=11, color="#555")
+    # legenda com valor e quota de cada fatia
+    rotulos = [f"{r['categoria']} — {r['valor_M_eur']/1000:.2f} mil M€ "
+               f"({r['valor_M_eur']/total*100:.0f}%)" for _, r in d.iterrows()]
+    ax.legend(wedges, rotulos, loc="center left", bbox_to_anchor=(0.96, 0.5),
+              frameon=False, fontsize=9.5)
+    ax.set_title("As 4 maiores redes intermediaram ~46% do mercado em 2025",
+                 fontweight="bold", loc="left", fontsize=13.5, pad=16)
+    _fonte(fig, "Fontes: INE — Estatísticas de Preços da Habitação 2025 (valor total "
+                "€41,2 mil M€); volumes das redes via imprensa (2026). KW sem dados públicos. "
+                "Volume das redes pode incluir dupla contagem (agência do comprador + do vendedor).")
     _guardar(fig, "02_mercado_sem_agencia.png")
 
 
@@ -148,26 +146,43 @@ def grafico_vale_a_pena():
     _guardar(fig, "03_vale_a_pena.png")
 
 
-# --- 4) Comissões na Europa ---------------------------------------------
+# --- 4) Comissões por país (intervalo verificado) -----------------------
 def grafico_comissoes_europa():
-    d = pd.read_csv(cfg.P_COMISSOES).sort_values("comissao_pct")
-    cores = [VERMELHO if pais == "Portugal" else AZUL for pais in d["pais"]]
-    fig, ax = plt.subplots(figsize=(9.5, 6))
-    ax.barh(d["pais"], d["comissao_pct"], color=cores)
-    for pais, v in zip(d["pais"], d["comissao_pct"]):
-        ax.text(v + 0.08, pais, f"{v:.1f}%".replace(".", ","), va="center",
-                fontsize=9, color="#333")
-    ax.set_xlabel("Comissão de mediação típica (% do preço de venda)")
-    ax.set_xlim(0, d["comissao_pct"].max() * 1.18)
-    ax.set_title("A comissão portuguesa em contexto europeu",
-                 fontweight="bold", loc="left", pad=20)
+    d = pd.read_csv(cfg.P_COMISSOES).reset_index(drop=True)
+    y = range(len(d))
+    fig, ax = plt.subplots(figsize=(9.5, 6.2))
+    for i, row in d.iterrows():
+        cor = VERMELHO if row["pais"] == "Portugal" else AZUL
+        # barra do intervalo min–máx
+        ax.plot([row["comissao_min"], row["comissao_max"]], [i, i], color=cor,
+                linewidth=6, alpha=0.35, solid_capstyle="round", zorder=2)
+        ax.scatter([row["comissao_min"], row["comissao_max"]], [i, i], color=cor,
+                   s=22, zorder=3)
+        # marcador do valor típico, quando a fonte o dá
+        if not pd.isna(row["tipico"]):
+            ax.scatter([row["tipico"]], [i], color=cor, s=70, marker="D",
+                       edgecolor="white", linewidth=1, zorder=4)
+        # rótulo do intervalo
+        rot = f"{row['comissao_min']:.1f}–{row['comissao_max']:.1f}%".replace(".", ",")
+        if not pd.isna(row["tipico"]):
+            rot += f"  (típ. {row['tipico']:.2f}%)".replace(".", ",")
+        ax.text(row["comissao_max"] + 0.2, i, rot, va="center", fontsize=8.5, color="#333")
+    ax.set_yticks(list(y))
+    ax.set_yticklabels(d["pais"])
+    ax.set_xlabel("Comissão de mediação (% do preço de venda)")
+    ax.set_xlim(0, d["comissao_max"].max() * 1.22)
+    ax.set_ylim(-0.6, len(d) - 0.4)
+    ax.set_title("Comissão de mediação imobiliária — Portugal em contexto internacional",
+                 fontweight="bold", loc="left", fontsize=12.5, pad=20)
     ax.text(0.0, 1.02,
-            "Portugal (5%) alinha com os EUA e fica ~3× acima do Reino Unido e Países Baixos",
-            transform=ax.transAxes, fontsize=9, color="#777")
+            "Intervalo praticado por país (losango = valor típico onde a fonte o indica). "
+            "Alemanha e Itália: repartido entre comprador e vendedor",
+            transform=ax.transAxes, fontsize=8.5, color="#777")
     ax.grid(axis="x", color="#eee", linewidth=0.8)
     ax.set_axisbelow(True)
-    _fonte(fig, "Fontes: Bankrate, Tranio, allrealestateislocal, Observador (2026). "
-                "Valores típicos; intervalos variam por país — ver FONTES.md")
+    _fonte(fig, "Fontes (uma por país): HomeOwners Alliance (UK), krib.nl (NL), "
+                "RealAdvisor (IT), direitoespanha (ES), rosepartner (DE), Galian (FR), "
+                "idealista/Observador (PT), Bankrate (EUA). Detalhe em FONTES.md")
     _guardar(fig, "04_comissoes_europa.png")
 
 

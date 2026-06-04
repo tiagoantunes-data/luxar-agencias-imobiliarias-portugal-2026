@@ -1,11 +1,9 @@
-pais,comissao_pct,intervalo,quem_paga,fonte
-Reino Unido,1.5,1.0-3.0,vendedor,tranio/mortgagecalculator 2026
-Paises Baixos,1.5,1.0-2.0,vendedor,allrealestateislocal 2026
-Suecia (Nordicos),1.5,1.0-2.0,vendedor,observador/diarioimobiliario 2026
-Italia,3.0,3.0-4.0,comprador+vendedor,tranio 2026
-Alemanha,3.5,3.0-6.0,comprador (varia),tranio/bankrate 2026
-Espanha,4.0,3.0-5.0,vendedor,tranio 2026
-Finlandia,4.0,3.0-5.0,vendedor,allrealestateislocal 2026
-Franca,5.0,4.5-8.0,vendedor,tranio 2026
-Portugal,5.0,3.0-6.0,vendedor,idealista/listoo/observador 2026
-EUA,5.7,5.0-6.0,vendedor,bankrate/tools.realestate 2026-05
+pais,comissao_min,comissao_max,tipico,quem_paga,fonte
+Reino Unido,1.2,1.8,1.42,vendedor,HomeOwners Alliance 2026
+Paises Baixos,0.92,1.57,1.16,vendedor,krib.nl 2025
+Italia,2.0,5.0,,por parte (comprador+vendedor),RealAdvisor/immobiliare.it 2026
+Espanha,3.0,5.0,,vendedor,vendoportugal/direitoespanha 2026
+Alemanha,3.0,7.0,,repartido (comprador+vendedor),rosepartner/homestagingki 2025
+Franca,3.0,10.0,4.87,vendedor,Galian/nicolas-benoit-immobilier 2025
+Portugal,3.0,6.0,5.0,vendedor,idealista/Listoo/Observador 2026
+EUA,5.0,6.0,5.7,vendedor,bankrate 2026

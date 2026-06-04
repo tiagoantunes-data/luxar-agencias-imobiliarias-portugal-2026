@@ -1,56 +1,70 @@
 # Fontes de dados — Mercado de Agências Imobiliárias em Portugal
 
 > Regra do projeto: **nunca dados assumidos** — cada número tem URL e data de consulta.
-> Consultas realizadas em **2026-06-04**.
+> Consultas realizadas em **2026-06-04**. Dados de mercado referentes a **2025**.
 
-## 1. Ranking de redes imobiliárias (2024) — `agencias_redes_2024.csv`
+## 1. Ranking de redes imobiliárias (2025) — `agencias_redes_2025.csv`
 
-Resultados anuais reportados pelas próprias redes (press releases) e compilados pela
-imprensa económica:
+Resultados anuais de 2025 reportados pelas próprias redes (press releases) e compilados
+pela imprensa do setor:
 
-- **RE/MAX** — volume de negócios **7,12 mil M€** (+24,5%), **~69 000 transações**
-  (vendas+arrendamentos), 412 agências, 10 818 consultores.
-  - Jornal de Negócios: https://www.jornaldenegocios.pt/empresas/imobiliario/detalhe/faturacao-das-quatro-maiores-imobiliarias-subiu-26-para-valores-recorde
-  - ECO: https://eco.sapo.pt/2025/02/19/faturacao-das-quatro-maiores-imobiliarias-dispara-26-para-valores-recorde/
-  - Sol: https://sol.sapo.pt/2025/02/10/remax-finaliza-2024-com-movimento-de-712-mil-milhoes-de-euros/
-- **Century 21** — volume **4,31 mil M€** (+18%), **25 927 transações** (20 653 vendas +
-  5 274 arrendamentos), faturação **116,8 M€** (+31%), 220 agências.
-  - Construir: https://www.construir.pt/2025/01/26/century-21-portugal-regista-mais-de-25-mil-transaccoes-e-um-volume-de-43mme-em-2024
-  - Executive Digest: https://executivedigest.sapo.pt/noticias/faturacao-da-imobiliaria-century-21-portugal-sobe-31-para-1168-milhoes-de-euros-em-2024/
-- **ERA** — volume **~2 mil M€**, **~12 200 transações**, faturação **>100 M€** (+21,4%).
-  - ECO / Jornal de Negócios (artigo das 4 maiores, acima).
-- **Keller Williams (KW)** — faturação **72 M€** (+33%); volume e nº de transações não
-  divulgados publicamente → campos vazios no CSV (não assumidos).
-  - ECO (artigo das 4 maiores, acima).
-- **Zome** — volume **~1,8 mil M€**, **>10 000 transações**, faturação **40 M€** (+33%).
-  - ECO (artigo das 4 maiores, acima).
+- **RE/MAX** — volume de negócios **8,67 mil M€** (+21,7%), **74 313 transações**
+  (vendas+arrendamentos), 11 350 consultores.
+  - Vida Imobiliária: https://vidaimobiliaria.com/noticias/mercados/remax-mediou-neg%C3%B3cios-de-867-mil-milh%C3%B5es-em-2025/
+  - Diário Imobiliário: https://www.diarioimobiliario.pt/RE-MAX-movimenta-8-67-mil-milhoes-de-euros-em-2025-e-cresce-21-7
+  - Construir: https://www.construir.pt/2026/02/26/remax-finaliza-2025-com-movimento-de-867mme
+- **Century 21** — volume **5,31 mil M€**, **26 797 transações**.
+- **ERA** — volume **~2,5 mil M€**, **>13 000 transações**.
+- **Zome** — volume **~2,28 mil M€**, **11 320 transações**.
+  - Compilação 2025: idealista/news
+    https://www.idealista.pt/news/imobiliario/habitacao/2026/03/09/74278-imobiliarias-de-boa-saude-em-portugal-negocio-fechou-2025-a-crescer
+- **Keller Williams (KW)** — **não divulga** volume nem nº de transações de 2025 →
+  **omitida** do ranking de volume (não assumida).
 
-## 2. Mercado total (INE, 2024) — `ine_transacoes_2024.csv`
+## 2. Quota das grandes redes no mercado (valor, 2025) — `ine_mercado_2025.csv`
 
-- **156 325 alojamentos** transacionados em 2024 (+14,5%): **124 445 existentes** +
-  **31 880 novos**. Preço mediano **1 777 €/m²** (+10,3%).
-  - INE — Estatísticas da Construção e Habitação 2024:
-    https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=738029493&att_display=n&att_download=y
-  - Cobertura: RTP https://www.rtp.pt/noticias/pais/precos-da-habitacao-subiram-103-em-2024_a1649818
+Métrica em **valor (€)**, não em nº de transações — o número de transações sofre de
+**dupla contagem** impossível de resolver (agência do comprador + do vendedor).
 
-> **Nota metodológica (pergunta 2).** Portugal **não publica** uma estatística oficial de
-> quota FSBO (*For Sale By Owner* / venda por particular). As transações reportadas pelas
-> redes incluem **arrendamentos** e sofrem de **dupla contagem** (agência do comprador +
-> agência do vendedor), pelo que não somam de forma limpa contra o total de vendas do INE.
-> O gráfico 2 trata isto de forma explícita como **estimativa com limites**, nunca como
-> facto fechado. Benchmark internacional FSBO (EUA ~7%) usado apenas como referência.
+- **Valor total transacionado em 2025: 41,2 mil M€** (+21,7%): **30,5 mil M€** existentes
+  + **10,7 mil M€** novos. **169 812 alojamentos** transacionados (+8,6%, máximo da série).
+  - INE — Estatísticas de Preços da Habitação 2025 (via Dinheiro Vivo / CNN Portugal):
+    https://dinheirovivo.dn.pt/economia/preos-das-casas-sobem-168-em-2025-para-2076-eurosm2
+  - INE (portal): https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_tema&tema_cod=1610&xlang=pt
 
-## 3. Comissões em Portugal e na Europa — `comissoes_europa.csv`
+> As 4 redes com volume divulgado somam **18,76 mil M€** → **~45,5% do valor** transacionado.
+> Ressalva: o volume das redes **pode incluir dupla contagem** (agência do comprador + do
+> vendedor) e arrendamentos, pelo que a quota real será algo inferior.
 
-- **Portugal: 5% + IVA** é a comissão padrão das grandes redes (intervalo de mercado 3–6%).
-  - idealista/news, Listoo, Observador:
-    https://observador.pt/opiniao/comissoes-imobiliarias-o-motor-oculto-da-crise-da-habitacao-em-portugal/
-- Comparação internacional (valores **típicos**; variam por país e por quem paga):
-  - Reino Unido ~1,5% · Países Baixos ~1,5% · Nórdicos 1–2% · Itália ~3% · Alemanha 3–6% ·
-    Espanha 3–5% · Finlândia 3–5% · França 4,5–8% · **EUA 5,7%** (média nacional, Mai 2026).
-  - Bankrate: https://www.bankrate.com/mortgages/agent-fees-commissions/
-  - Tranio: https://tranio.com/articles/real_estate_agents_commissions_in_various_countries/
-  - allrealestateislocal: https://allrealestateislocal.com/real-estate-agent-commissions-by-country/
+## 3. Comissão de mediação por país — `comissoes_europa.csv`
+
+**Intervalos verificados, uma fonte por país** (não médias genéricas). Países sem fonte
+própria fiável foram **excluídos** (ex.: Finlândia, países nórdicos isolados).
+
+| País | Intervalo | Típico | Quem paga | Fonte |
+|------|-----------|--------|-----------|-------|
+| Reino Unido | 1,2–1,8% | 1,42% | vendedor | HomeOwners Alliance |
+| Países Baixos | 0,92–1,57% | 1,16% | vendedor | krib.nl |
+| Itália | 2–5% | — | por parte (comprador+vendedor) | RealAdvisor / immobiliare.it |
+| Espanha | 3–5% | — | vendedor | vendoportugal / direitoespanha |
+| Alemanha | 3–7% | — | repartido (comprador+vendedor) | rosepartner / HomestagingKI |
+| França | 3–10% | 4,87% | vendedor | Galian / Nicolas-Benoit Immobilier |
+| Portugal | 3–6% | 5,0% | vendedor | idealista / Listoo / Observador |
+| EUA | 5–6% | 5,7% | vendedor | Bankrate |
+
+URLs:
+- Reino Unido: https://hoa.org.uk/advice/guides-for-homeowners/i-am-selling/how-much-should-i-pay-the-estate-agent/
+- Países Baixos: https://krib.nl/en/sell-house/costs/what-does-a-real-estate-agent-cost
+- Itália: https://realadvisor.it/it/blog/percentuale-agenzia-immobiliare · https://www.immobiliare.it/news/economia/contratti-e-documenti/la-provvigione-agenzia-immobiliare-come-si-calcola-146123/
+- Espanha: https://www.vendoportugal.com/en/blog/comissoes-imobiliarias-em-portugal-por-que-sao-tao-elevadas · https://www.direitoespanha.com/regulamentacao-dos-honorarios-dos-agentes-imobiliarios-em-espanha/
+- Alemanha: https://www.rosepartner.de/en/lawfirm-germany-lawyer-brokerage-law-commission.html · https://www.homestagingki.com/en/blog/maklerprovision-2025-who-pays-what-and-when-2
+- França: https://nicolas-benoit-immobilier.fr/actualite/combien-prend-une-agence-immobiliere-pour-vendre-un-bien-en-2025
+- Portugal: https://observador.pt/opiniao/comissoes-imobiliarias-o-motor-oculto-da-crise-da-habitacao-em-portugal/
+- EUA: https://www.bankrate.com/mortgages/agent-fees-commissions/
+
+> **Nota de comparabilidade:** na Alemanha e na Itália a comissão é **repartida/por parte**
+> (comprador e vendedor), ao contrário de Portugal, onde é paga pelo vendedor. Os intervalos
+> não são, por isso, diretamente comparáveis lado a lado sem esta ressalva.
 
 ## 4. Custo/benefício e modelos alternativos — `parametros_modelo.csv`
 
@@ -62,9 +76,3 @@ imprensa económica:
   de preço 3,89%**, poupança nacional potencial **850 M€/ano**.
   - Jornal de Negócios (C-Studio): https://www.jornaldenegocios.pt/c-studio/detalhe/taxa-fixa-de-5000-a-nova-forma-de-vender-casa-e-poupar-milhares
   - Diário Imobiliário: https://diarioimobiliario.pt/Taxa-fixa-de-5-mil-euros-nas-comissoes-imobiliarias-pode-gerar-poupanca-anual-de-850-milhoes
-
-## 5. Regulação — IMPIC (contexto)
-
-- A atividade de mediação exige **licença AMI** do IMPIC (Lei 15/2013). O nº exato de
-  mediadoras ativas não foi obtido por dados abertos à data → não incluído (não assumido).
-  - IMPIC: https://www.impic.pt/impic/pt-pt/consultar/empresas-titulares-de-licenca-de-mediacao-imobiliaria

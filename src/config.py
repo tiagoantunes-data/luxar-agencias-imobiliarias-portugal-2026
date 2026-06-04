@@ -15,9 +15,9 @@ for _p in (PROCESSED, GRAFICOS):
     _p.mkdir(parents=True, exist_ok=True)
 
 # --- Ficheiros raw (inputs verificados) ----------------------------------
-F_AGENCIAS = RAW / "agencias_redes_2024.csv"        # ranking das grandes redes (2024)
-F_INE = RAW / "ine_transacoes_2024.csv"             # mercado total (INE 2024)
-F_COMISSOES = RAW / "comissoes_europa.csv"          # comissão típica por país
+F_AGENCIAS = RAW / "agencias_redes_2025.csv"        # ranking das grandes redes (2025)
+F_INE = RAW / "ine_mercado_2025.csv"                # mercado total (INE 2025, em valor)
+F_COMISSOES = RAW / "comissoes_europa.csv"          # comissão de mediação por país (intervalo)
 F_PARAMETROS = RAW / "parametros_modelo.csv"        # custo/benefício e modelos
 
 # --- Ficheiros processed (outputs do build_dataset) ----------------------
