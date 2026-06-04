@@ -1,0 +1,7 @@
+indicador,valor,unidade,fonte
+total_alojamentos_transacionados,156325,n,INE Estatisticas Construcao e Habitacao 2024
+habitacoes_existentes,124445,n,INE Estatisticas Construcao e Habitacao 2024
+habitacoes_novas,31880,n,INE Estatisticas Construcao e Habitacao 2024
+preco_mediano_eur_m2,1777,eur/m2,INE Estatisticas Construcao e Habitacao 2024
+var_anual_transacoes,14.5,pct,INE Estatisticas Construcao e Habitacao 2024
+var_anual_preco,10.3,pct,INE Estatisticas Construcao e Habitacao 2024

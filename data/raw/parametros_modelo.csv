@@ -1,0 +1,11 @@
+parametro,valor,unidade,fonte
+comissao_padrao_pct,5.0,pct,idealista/listoo/observador 2026
+iva_pct,23,pct,Autoridade Tributaria (taxa normal)
+desconto_fsbo_min_pct,5.0,pct,vendoportugal/boavenda 2026
+desconto_fsbo_max_pct,10.0,pct,vendoportugal/boavenda 2026
+tempo_venda_min_meses,4,meses,boavenda 2026
+tempo_venda_max_meses,6,meses,boavenda 2026
+taxa_fixa_eur,5000,eur,jornaldenegocios C-Studio / diarioimobiliario 2026
+poupanca_media_transacao_eur,8600,eur,diarioimobiliario 2026
+poupanca_anual_nacional_M_eur,850,M_eur,diarioimobiliario 2026
+reducao_media_preco_pct,3.89,pct,diarioimobiliario 2026
